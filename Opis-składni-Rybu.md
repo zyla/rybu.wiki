@@ -71,9 +71,13 @@ W deklaracji serwera najpierw występują zmienne, a następnie zmiany stanu jak
 Zmiany stanu zapisywane są następująco (nawiasy kwadratowe oznaczają część opcjonalną):
 
    { komunikat [| warunek]} -> {wartosc_zwracana}
+
 albo
+
    { komunikat [| warunek]} -> {<zmiana stanu>}
+
 albo
+
    { komunikat [| warunek]} -> {wartosc_zwracana; <zmiana stanu>}
 
 Jeżeli nie podana jest wartość zwracana zwrócona zostanie domyślna wartość `ok`.
@@ -123,6 +127,28 @@ Przykład:
 ## Procesy
 
 Procesy to imperatywny zapis działania modelu. Procesy kompilują się do serwerów programu Dedan, ale ich stany i komunikaty są generowane automatycznie. Jedyną funkcjonalnością procesu jest korzystanie z serwerów. Przepływ sterowania jest realizowany przez pattern matching. Operacje na instancjach serwerów przypominają wywołanie metody klasy.
+
+### Pattern matching
+
+Pattern matching służy do kontroli przepływu sterowania. Pozwala na uzależnienie wykonywanej operacji od wartości zwracanej z serwera.
+
+Istnieje specjalna instrukcja `skip`, pozwalająca na niewykonywanie żadnej operacji dla niektórych wartości.
+
+Pattern matching może być zagnieżdżany.
+
+    match serwer1.operacja() {
+        :wartosc1 => serwer2.operacja2();
+        :wartosc2 => {
+            serwer3.operacja3();
+            match serwer4.operacja4() {
+                :wartosc1 => skip;
+                :wartosc2 => serwer5.operacja5();
+            }
+        }
+    }
+
+
+### Przykład
 
     process producer() {
         loop {

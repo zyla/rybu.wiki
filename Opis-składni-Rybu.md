@@ -70,15 +70,15 @@ W deklaracji serwera najpierw występują zmienne, a następnie zmiany stanu jak
 
 Zmiany stanu zapisywane są następująco (nawiasy kwadratowe oznaczają część opcjonalną):
 
-   { komunikat [| warunek]} -> {wartosc_zwracana}
+    { komunikat [| warunek]} -> {wartosc_zwracana}
 
 albo
 
-   { komunikat [| warunek]} -> {<zmiana stanu>}
+    { komunikat [| warunek]} -> {<zmiana stanu>}
 
 albo
 
-   { komunikat [| warunek]} -> {wartosc_zwracana; <zmiana stanu>}
+    { komunikat [| warunek]} -> {wartosc_zwracana; <zmiana stanu>}
 
 Jeżeli nie podana jest wartość zwracana zwrócona zostanie domyślna wartość `ok`.
 

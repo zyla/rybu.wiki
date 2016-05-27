@@ -58,7 +58,7 @@ Warunki to wyrażenia boolowskie. Dostępne operatory to:
 * `||` suma logiczna OR
 * `>`, `<`, `>=`, `<=` porównania zmiennych typu liczbowego
 
-W warunkach można korzystać również z wyrażeń liczbowych i tablicowych -- jednak musi być użyty, któryś z powyższych operatorów zwracający wartość boolowską.
+W warunkach można korzystać również z wyrażeń liczbowych i tablicowych -- jednak musi być użyty któryś z powyższych operatorów zwracający wartość boolowską.
 
 ## Serwery
 
@@ -163,4 +163,4 @@ Pattern matching może być zagnieżdżany.
 
 ### Jak to działa?
 
-Rybu generuje pośrednie stany pomiędzy każdą operacją.
+Proces jest kompilowany jako serwer programu Dedan. Rybu automatycznie generuje pośrednie stany pomiędzy każdą operacją. [to be continued]

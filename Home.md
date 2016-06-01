@@ -1,1 +1,3 @@
-Welcome to the rybu wiki!
+[[Syntax and Semantics]]
+
+[[Opis składni|Opis składni Rybu]]

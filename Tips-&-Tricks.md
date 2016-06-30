@@ -23,13 +23,15 @@ Proponujemy jedną zmianę, która znacząco zmniejszy ilość stanów w modelu 
         var count : 0..SIZE;
 
         { put_A | count < SIZE } -> { data[count] = :A, count = count + 1 }
-        --{ put_A | count = SIZE } -> { ASSERTION_FAILED }
+        --{ put_A | count = SIZE } -> ASSERTION_FAILED
 
         { put_B | count < SIZE } -> { data[count] = :B, count = count + 1 }
-        --{ put_B | count = SIZE } -> { ASSERTION_FAILED }
+        --{ put_B | count = SIZE } -> ASSERTION_FAILED
 
         { get | count > 0} -> { data[0]; data = data[1..(SIZE-1)] + [:A] }
-        --{ get | count = 0 } -> { ASSERTION_FAILED }
+        --{ get | count = 0 } -> ASSERTION_FAILED
     }
 
 Dzięki temu eliminujesz zmienne stanu (np. head i tail), które byłyby niezbędne w buforze cyklicznym.
+
+(Przejścia z ASSERTION_FAILED są zakomentowane, gdyż jeszcze nie ma ich obsługi w Rybu -- patrz [#1](zyla/rybu/issues/1) )

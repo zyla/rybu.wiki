@@ -34,4 +34,4 @@ Proponujemy jedną zmianę, która znacząco zmniejszy ilość stanów w modelu 
 
 Dzięki temu eliminujesz zmienne stanu (np. head i tail), które byłyby niezbędne w buforze cyklicznym.
 
-(Przejścia z ASSERTION_FAILED są zakomentowane, gdyż jeszcze nie ma ich obsługi w Rybu -- patrz [#1](/zyla/rybu/issues/2) )
+(Przejścia z ASSERTION_FAILED są zakomentowane, gdyż jeszcze nie ma ich obsługi w Rybu -- patrz [#2](/zyla/rybu/issues/2) )
